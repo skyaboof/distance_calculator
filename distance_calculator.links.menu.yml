@@ -1,0 +1,14 @@
+
+distance_calculator.admin:
+  title: 'Distance Records'
+  description: 'View and manage saved distance calculations.'
+  route_name: distance_calculator.collection
+  parent: system.admin_content
+  weight: 100
+
+distance_calculator.settings:
+  title: 'Distance Calculator Settings'
+  description: 'Configure Google Maps API key for the distance calculator.'
+  parent: system.admin_config_services
+  route_name: distance_calculator.settings
+  weight: 100

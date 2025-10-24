@@ -1,0 +1,23 @@
+distance_calculator.form:
+  path: '/reqh'
+  defaults:
+    _form: '\Drupal\distance_calculator\Form\DistanceForm'
+    _title: 'Driving Distance Calculator'
+  requirements:
+    _permission: 'access content'
+
+distance_calculator.settings:
+  path: '/admin/config/distance-calculator/settings'
+  defaults:
+    _form: '\Drupal\distance_calculator\Form\DistanceCalculatorSettingsForm'
+    _title: 'Distance Calculator Settings'
+  requirements:
+    _permission: 'administer site configuration'
+
+distance_calculator.collection:
+  path: '/admin/content/distance'
+  defaults:
+    _entity_list: 'distance_record'
+    _title: 'Distance Records'
+  requirements:
+    _permission: 'administer distance records'

@@ -1,0 +1,8 @@
+distance_calculator:
+  version: 1.x
+  js:
+    js/distance_calculator.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+    - core/jquery

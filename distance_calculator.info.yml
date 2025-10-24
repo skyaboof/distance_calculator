@@ -1,0 +1,7 @@
+name: 'Distance Calculator'
+type: module
+description: 'Provides a page (/reqh) to calculate driving distance between two addresses and saves records as a Drupal entity.'
+core_version_requirement: ^10
+package: Custom
+dependencies:
+  - drupal:system

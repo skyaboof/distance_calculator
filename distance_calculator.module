@@ -1,0 +1,39 @@
+<?php
+
+declare(strict_types=1);
+
+use Drupal\Core\Render\Markup;
+
+/**
+ * @file
+ * Module hooks for distance_calculator.
+ */
+
+/**
+ * Implements hook_page_attachments().
+ *
+ * Attach Google Maps JS (places) only on the route that provides the form.
+ */
+function distance_calculator_page_attachments(array &$attachments) : void {
+  $route_name = \Drupal::routeMatch()->getRouteName();
+  if ($route_name === 'distance_calculator.form') {
+    // Read API key from config (do not hardcode).
+    $config = \Drupal::config('distance_calculator.settings');
+    $api_key = trim((string) $config->get('google_maps_api_key'));
+
+    if (!empty($api_key)) {
+      $attachments['#attached']['html_head'][] = [
+        [
+          '#type' => 'html_tag',
+          '#tag' => 'script',
+          '#attributes' => [
+            'src' => "https://maps.googleapis.com/maps/api/js?key={$api_key}&libraries=places",
+            'async' => 'async',
+            'defer' => 'defer',
+          ],
+        ],
+        'distance_calculator_google_maps',
+      ];
+    }
+  }
+}
